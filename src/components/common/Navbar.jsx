@@ -211,6 +211,7 @@ const Navbar = () => {
 
   return (
     <nav
+      id="agrilink-navbar"
       className={`bg-white shadow-lg w-full fixed top-0 left-0 z-50 transition-transform duration-300 ${
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}

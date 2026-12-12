@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import Logo from "../../assets/Login/AgriLink.png";
 import authService from "../../services/AuthService";
@@ -15,6 +15,7 @@ export default function RightSection() {
   const [message, setMessage] = useState("");
   const [remember, setRemember] = useState(false);
   const navigate = useNavigate();
+  const openCatalogAssistant = useLocation().state?.openCatalogAssistant === true;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -59,7 +60,7 @@ export default function RightSection() {
 
     try {
       const res = await axios.post(
-        "http://localhost/Agrilink-Agri-Marketplace/backend/Login.php",
+        "/backend/Login.php",
         {
           email: formData.email,
           password: formData.password,
@@ -91,8 +92,12 @@ export default function RightSection() {
         setTimeout(() => {
           if (res.data.user.role === "admin") {
             navigate("/admin-dashboard");
+          } else if (res.data.user.role === "seller" && openCatalogAssistant) {
+            navigate("/seller-dashboard/catalog-assistant", { replace: true });
           } else if (res.data.user.role === "seller") {
             navigate("/marketplace"); // Redirect sellers to marketplace
+          } else if (res.data.user.role === "customer" && openCatalogAssistant) {
+            navigate("/marketplace", { replace: true, state: { openCustomerCatalogAssistant: true } });
           } else if (res.data.user.role === "customer") {
             navigate("/marketplace"); // Redirect customers to marketplace
           } else {
@@ -135,7 +140,7 @@ export default function RightSection() {
 
         // Sync to backend
         const syncRes = await axios.post(
-          "http://localhost/Agrilink-Agri-Marketplace/backend/sync_guest_wishlist.php",
+          "/backend/sync_guest_wishlist.php",
           {
             customerId: customerId,
             productIds: guestWishlist,
@@ -203,6 +208,9 @@ export default function RightSection() {
             <h2 className="text-lg sm:text-xl font-bold text-green-500">
               Log In
             </h2>
+            {openCatalogAssistant && (
+              <p className="mt-2 text-sm text-slate-600">Sign in to ask a catalog question.</p>
+            )}
           </div>
 
           {message && (

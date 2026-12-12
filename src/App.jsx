@@ -31,6 +31,8 @@ import AnalyticsPage from "./components/SellerDashboard/Analytics/AnalyticsPage"
 import WalletPage from "./components/SellerDashboard/Wallet/WalletPage";
 import NotificationsPage from "./components/SellerDashboard/Notifications/NotificationsPage";
 import MyStorePage from "./components/SellerDashboard/Mystore/MyStorePage"; 
+import CatalogAssistant from "./components/SellerDashboard/CatalogAssistant";
+import CatalogAssistantLauncher from "./components/common/CatalogAssistantLauncher";
 
 // Customer Dashboard
 import CustomerDashboard from "./pages/CustomerDashboard";
@@ -41,6 +43,8 @@ import CustomerNotificationsPage from "./components/CustomerDashboard/CustomerNo
 import CustomizedProducts from "./pages/CustomizedProducts";
 import CustomizedProductsSection from "./components/RequestCustomization/CustomizedProductsSection";
 import Logout from "./pages/Logout";
+
+const storefrontPaths = new Set(["/", "/marketplace", "/blog", "/contact", "/about", "/faq", "/customized-products"]);
 
 function App() {
   const location = useLocation();
@@ -67,6 +71,9 @@ function App() {
     location.pathname.startsWith("/seller-dashboard") ||
     location.pathname.startsWith("/customer-dashboard") ||
     location.pathname.startsWith("/admin-dashboard");
+  const pathname = location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const showCatalogAssistant = storefrontPaths.has(pathname) ||
+    /^\/(product|blog|customer-dashboard)(?:\/|$)/.test(pathname);
 
   return (
     <WishlistProvider>
@@ -104,6 +111,7 @@ function App() {
                 <Route path="wallet" element={<WalletPage />} />
                 <Route path="notifications" element={<NotificationsPage />} />
                 <Route path="my-store" element={<MyStorePage />} /> 
+                <Route path="catalog-assistant" element={<CatalogAssistant />} />
               </Route>
 
               {/* Customer Dashboard Routes */}
@@ -120,6 +128,7 @@ function App() {
               </Route>
             </Routes>
           </main>
+          {showCatalogAssistant && <CatalogAssistantLauncher />}
         </div>
       </CartProvider>
     </WishlistProvider>

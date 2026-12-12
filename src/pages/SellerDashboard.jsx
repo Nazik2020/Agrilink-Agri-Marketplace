@@ -3,12 +3,12 @@ import Sidebar from "../components/SellerDashboard/MainSidebar/Sidebar"; // ✅ 
 
 export default function SellerDashboard() {
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 flex flex-col lg:flex-row">
       {/* Use your custom sidebar */}
       <Sidebar />
 
       {/* Page content */}
-      <main className="flex-1 p-6">
+      <main className="min-w-0 flex-1 p-4 sm:p-6">
         <Outlet />
       </main>
     </div>
